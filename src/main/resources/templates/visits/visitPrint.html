@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+<h2>Карточка посещения</h2>
+
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+<div th:unless="${error}">
+  <table class="table table-striped print-card">
+    <tr>
+      <th>Владелец</th>
+      <td th:text="${owner.firstName}"></td>
+    </tr>
+    <tr>
+      <th>Питомец</th>
+      <td th:text="${pet.name}"></td>
+    </tr>
+    <tr>
+      <th>Дата приёма</th>
+      <td th:text="${visit.date}"></td>
+    </tr>
+    <tr>
+      <th>Описание</th>
+      <td class="description" th:utext="${visit.description}"></td>
+    </tr>
+  </table>
+
+  <button class="btn btn-primary" onclick="window.print()">Печать</button>
+</div>
+
+<style>
+  .description { white-space: pre; }
+</style>
+
+</body>
+</html>
