@@ -1,51 +1,55 @@
 <!DOCTYPE html>
-<html xmlns:th="https://www.thymeleaf.org" lang="ru">
+<html xmlns:th="https://www.thymeleaf.org" th:lang="${#locale.language}">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Карточка посещения</title>
+  <link rel="shortcut icon" type="image/x-icon" th:href="@{/resources/images/favicon.png}">
+  <title th:text="#{visitCard}">Visit card</title>
+  <link rel="stylesheet" th:href="@{/resources/css/petclinic.css}">
   <style>
-    body { font-family: "Times New Roman", serif; font-size: 14pt; margin: 20mm; color: #000; }
-    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-    th, td { border: 1px solid #000; padding: 6px 10px; text-align: left; vertical-align: top; }
-    th { width: 30%; }
+    .table { table-layout: fixed; }
+    .table th { width: 30%; }
     .description { white-space: pre-wrap; overflow-wrap: anywhere; }
-    .error { border: 1px solid #a00; padding: 10px; }
     .no-print { margin-top: 20px; }
     @media print {
-      .no-print { display: none; }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
+<div class="container-fluid">
+  <div class="container xd-container">
 
-<h2>Карточка посещения</h2>
+    <h2 th:text="#{visitCard}">Visit card</h2>
 
-<div th:if="${error}" class="error" th:text="${error}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
-<table th:unless="${error}">
-  <tr>
-    <th>Владелец</th>
-    <td th:text="${owner.firstName + ' ' + owner.lastName}"></td>
-  </tr>
-  <tr>
-    <th>Питомец</th>
-    <td th:text="${pet.name}"></td>
-  </tr>
-  <tr>
-    <th>Дата приёма</th>
-    <td th:text="${visit.date}"></td>
-  </tr>
-  <tr>
-    <th>Описание</th>
-    <td class="description" th:text="${visit.description}"></td>
-  </tr>
-</table>
+    <table th:unless="${error}" class="table table-striped">
+      <tr>
+        <th th:text="#{owner}">Owner</th>
+        <td th:text="${owner.firstName + ' ' + owner.lastName}"></td>
+      </tr>
+      <tr>
+        <th th:text="#{pet}">Pet</th>
+        <td th:text="${pet.name}"></td>
+      </tr>
+      <tr>
+        <th th:text="#{visitDate}">Visit Date</th>
+        <td th:text="${visit.date}"></td>
+      </tr>
+      <tr>
+        <th th:text="#{description}">Description</th>
+        <td class="description" th:text="${visit.description}"></td>
+      </tr>
+    </table>
 
-<div class="no-print">
-  <button type="button" onclick="window.print()" th:unless="${error}">Печать</button>
-  <button type="button" onclick="history.back()">Назад</button>
+    <div class="no-print">
+      <button type="button" class="btn btn-primary" onclick="window.print()" th:unless="${error}" th:text="#{printVisit}">Print</button>
+      <button type="button" class="btn btn-primary" onclick="history.back()" th:text="#{back}">Back</button>
+    </div>
+
+  </div>
 </div>
-
 </body>
 </html>

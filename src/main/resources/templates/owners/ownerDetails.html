@@ -70,7 +70,8 @@
             <td th:text="${visit?.description}"></td>
             <td>
               <a class="btn btn-primary"
-                 th:href="@{/owners/{ownerId}/pets/{petId}/visits/{visitId}/print(ownerId=${owner.id},petId=${pet.id},visitId=${visit.id})}">Печать</a>
+                 th:href="@{/owners/{ownerId}/pets/{petId}/visits/{visitId}/print(ownerId=${owner.id},petId=${pet.id},visitId=${visit.id})}"
+                 th:text="#{printVisit}">Print</a>
             </td>
           </tr>
           <tr>
