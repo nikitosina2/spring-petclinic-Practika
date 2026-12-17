@@ -27,8 +27,8 @@ class VisitPrintController {
 		Pet pet = owner.getPet(petId);
 
 		Visit found = null;
-		for (Pet p : owner.getPets()) {
-			for (Visit v : p.getVisits()) {
+		if (pet != null) {
+			for (Visit v : pet.getVisits()) {
 				if (Objects.equals(v.getId(), visitId)) {
 					found = v;
 				}
