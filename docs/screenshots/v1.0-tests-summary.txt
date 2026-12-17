@@ -1,0 +1,32 @@
+﻿
+[INFO] Building petclinic 4.0.0-SNAPSHOT
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to jvnet-nexus-releases (https://maven.java.net/content/
+repositories/releases/): (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBui
+lderException: unable to find valid certification path to requested target
+[INFO] Collected git.build.user.name with value nikitosina2
+[INFO] Collected git.build.user.email with value timelvljod@gmail.com
+[INFO] Collected git.build.time with value 2026-11-28T04:00:00+04:00
+[INFO] Collected git.build.version with value 4.0.0-SNAPSHOT
+[INFO] Collected git.build.host with value memememe
+[INFO] including property 'git.build.version' in results
+[INFO] including property 'git.build.host' in results
+[INFO] including property 'git.build.user.name' in results
+[INFO] including property 'git.build.user.email' in results
+[INFO] including property 'git.build.time' in results
+[INFO] --- spring-boot:4.2.0:build-info (default) @ spring-petclinic ---
+[ERROR] Tests run: 7, Failures: 3, Errors: 2, Skipped: 0, Time elapsed: 6.097 s <<< FAILURE! -- in org.springframework.
+samples.petclinic.owner.VisitPrintControllerTests
+[ERROR] org.springframework.samples.petclinic.owner.VisitPrintControllerTests.shouldNotShowVisitOfAnotherPet -- Time el
+apsed: 0.888 s <<< FAILURE!
+[ERROR] org.springframework.samples.petclinic.owner.VisitPrintControllerTests.shouldEscapeHtmlInDescription -- Time ela
+psed: 0.065 s <<< FAILURE!
+[ERROR] org.springframework.samples.petclinic.owner.VisitPrintControllerTests.shouldShowMessageWhenPetNotFound -- Time 
+elapsed: 0.045 s <<< ERROR!
+[ERROR] org.springframework.samples.petclinic.owner.VisitPrintControllerTests.shouldReturn404WhenOwnerNotFound -- Time 
+elapsed: 0.024 s <<< ERROR!
+[ERROR] org.springframework.samples.petclinic.owner.VisitPrintControllerTests.shouldFindVisitWithIdAbove127 -- Time ela
+psed: 0.042 s <<< FAILURE!
+[ERROR] Tests run: 7, Failures: 3, Errors: 2, Skipped: 0
+[ERROR] BUILD FAILURE
+
+
