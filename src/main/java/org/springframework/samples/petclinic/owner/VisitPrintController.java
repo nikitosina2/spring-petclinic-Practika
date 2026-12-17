@@ -1,9 +1,12 @@
 package org.springframework.samples.petclinic.owner;
 
-import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -13,6 +16,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Controller
 class VisitPrintController {
 
+	private static final String VIEW = "visits/visitPrint";
+
 	private final OwnerRepository owners;
 
 	VisitPrintController(OwnerRepository owners) {
@@ -21,29 +26,39 @@ class VisitPrintController {
 
 	@GetMapping("/owners/{ownerId}/pets/{petId}/visits/{visitId}/print")
 	public String printVisit(@PathVariable("ownerId") Integer ownerId, @PathVariable("petId") Integer petId,
-			@PathVariable("visitId") Integer visitId, Map<String, Object> model) {
+			@PathVariable("visitId") Integer visitId, Model model, HttpServletResponse response) {
 
-		Owner owner = this.owners.findById(ownerId).get();
+		Optional<Owner> optionalOwner = this.owners.findById(ownerId);
+		if (optionalOwner.isEmpty()) {
+			return notFound(model, response, "Владелец не найден");
+		}
+		Owner owner = optionalOwner.get();
+
 		Pet pet = owner.getPet(petId);
+		if (pet == null) {
+			return notFound(model, response, "Питомец не найден");
+		}
 
-		Visit found = null;
-		if (pet != null) {
-			for (Visit v : pet.getVisits()) {
-				if (Objects.equals(v.getId(), visitId)) {
-					found = v;
-				}
+		Visit visit = null;
+		for (Visit v : pet.getVisits()) {
+			if (Objects.equals(v.getId(), visitId)) {
+				visit = v;
 			}
 		}
-
-		if (found == null) {
-			model.put("error", "Посещение не найдено");
-			return "visits/visitPrint";
+		if (visit == null) {
+			return notFound(model, response, "Посещение не найдено");
 		}
 
-		model.put("owner", owner);
-		model.put("pet", pet);
-		model.put("visit", found);
-		return "visits/visitPrint";
+		model.addAttribute("owner", owner);
+		model.addAttribute("pet", pet);
+		model.addAttribute("visit", visit);
+		return VIEW;
+	}
+
+	private String notFound(Model model, HttpServletResponse response, String message) {
+		response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+		model.addAttribute("error", message);
+		return VIEW;
 	}
 
 }
