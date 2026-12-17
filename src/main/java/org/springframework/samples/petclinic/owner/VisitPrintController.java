@@ -1,6 +1,7 @@
 package org.springframework.samples.petclinic.owner;
 
 import java.util.Map;
+import java.util.Objects;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,7 +29,7 @@ class VisitPrintController {
 		Visit found = null;
 		for (Pet p : owner.getPets()) {
 			for (Visit v : p.getVisits()) {
-				if (v.getId() == visitId) {
+				if (Objects.equals(v.getId(), visitId)) {
 					found = v;
 				}
 			}
